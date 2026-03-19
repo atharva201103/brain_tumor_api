@@ -3,4 +3,4 @@ uvicorn[standard]==0.30.6
 pillow==10.4.0
 numpy==1.26.4
 python-multipart==0.0.9
-tflite-runtime==2.14.0
+ai-edge-litert

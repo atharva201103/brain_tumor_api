@@ -26,11 +26,18 @@ def _load_model():
     if os.path.exists(TFLITE_PATH):
         logger.info(f"Loading TFLite model from '{TFLITE_PATH}'")
         try:
-            import tflite_runtime.interpreter as tflite
-            _interpreter = tflite.Interpreter(model_path=TFLITE_PATH)
+            from ai_edge_litert.interpreter import Interpreter
+            _interpreter = Interpreter(model_path=TFLITE_PATH)
+            logger.info("Using ai-edge-litert runtime")
         except ImportError:
-            import tensorflow as tf
-            _interpreter = tf.lite.Interpreter(model_path=TFLITE_PATH)
+            try:
+                import tflite_runtime.interpreter as tflite
+                _interpreter = tflite.Interpreter(model_path=TFLITE_PATH)
+                logger.info("Using tflite-runtime")
+            except ImportError:
+                import tensorflow as tf
+                _interpreter = tf.lite.Interpreter(model_path=TFLITE_PATH)
+                logger.info("Using tensorflow runtime")
         _interpreter.allocate_tensors()
         logger.info("✅ TFLite model loaded successfully")
     elif os.path.exists(H5_PATH):
